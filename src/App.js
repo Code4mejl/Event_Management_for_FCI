@@ -687,7 +687,7 @@ function AIPage({ events, registrations, feedback }) {
     setLoading(true);
     setOutput("");
     try {
-      const res = await fetch("http://localhost:3001/api/ai/analyze", {
+      const response = await fetch('/api/ai/analyze', { 
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
