@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import {
   BarChart, Bar, LineChart, Line, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
@@ -687,17 +687,16 @@ function AIPage({ events, registrations, feedback }) {
     setLoading(true);
     setOutput("");
     try {
-      const response = await fetch('/api/ai/analyze', { 
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    model: "claude-sonnet-4-20250514",
-    max_tokens: 1000,
-    messages: [{ role: "user", content: PROMPTS[mode] }],
-
+      const apiRes = await fetch("http://localhost:3001/api/ai/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "gemini-2.0-flash",
+          max_tokens: 1000,
+          messages: [{ role: "user", content: PROMPTS[mode] }],
         }),
       });
-      const data = await res.json();
+      const data = await apiRes.json();
       const text = data.content?.map(b => b.text || "").join("") || "No response received.";
       setOutput(text);
     } catch (e) {
