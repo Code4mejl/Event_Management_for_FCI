@@ -21,3 +21,13 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+# Ignore the environment variables file
+.env
+
+# Ignore your node modules (they are huge and shouldn't be on Git)
+node_modules/
+
+# Ignore log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
